@@ -144,12 +144,20 @@ def add_asof_features(frame):
     frame["acceleration_outlier_flag"] = accel_bad.astype(int)
     frame["negative_nearest_distance_flag"] = distance_bad.astype(int)
     frame["quality_review_required"] = (speed_bad | accel_bad | distance_bad).astype(bool)
-    frame["speed_mps_model"] = frame.get("speed_mps", pd.Series(np.nan, index=frame.index)).mask(speed_bad)
-    frame["acceleration_model"] = frame.get("acceleration", pd.Series(np.nan, index=frame.index)).mask(accel_bad)
+    frame["speed_mps_model"] = frame.get("speed_mps", pd.Series(np.nan, index=frame.index)).mask(
+        speed_bad
+    )
+    frame["acceleration_model"] = frame.get(
+        "acceleration", pd.Series(np.nan, index=frame.index)
+    ).mask(accel_bad)
     frame["nearest_object_distance_model"] = frame.get(
         "nearest_object_distance", pd.Series(np.nan, index=frame.index)
     ).mask(distance_bad)
-    core = [c for c in ["speed_mps_model", "distance_to_zone_border", "nearest_object_distance_model"] if c in frame]
+    core = [
+        c
+        for c in ["speed_mps_model", "distance_to_zone_border", "nearest_object_distance_model"]
+        if c in frame
+    ]
     if core:
         all_core_missing = frame[core].isna().all(axis=1)
     else:
@@ -158,7 +166,9 @@ def add_asof_features(frame):
         frame.get("event_type", pd.Series(np.nan, index=frame.index)).isna()
         | frame.get("zone_type", pd.Series(np.nan, index=frame.index)).isna()
     )
-    frame["manual_review_required"] = frame["quality_review_required"] | all_core_missing | missing_event_context
+    frame["manual_review_required"] = (
+        frame["quality_review_required"] | all_core_missing | missing_event_context
+    )
     return frame
 
 
@@ -166,7 +176,9 @@ def add_asof_features(frame):
 
 
 def incident_weights(frame):
-    return (1.0 / frame.groupby("incident_id")["incident_id"].transform("size")).to_numpy(dtype=float)
+    return (1.0 / frame.groupby("incident_id")["incident_id"].transform("size")).to_numpy(
+        dtype=float
+    )
 
 
 def labeled_part(frame):
