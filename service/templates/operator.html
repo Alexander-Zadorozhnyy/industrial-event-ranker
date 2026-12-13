@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Оператор · Industrial Event Ranker{% endblock %}
+{% block nav_operator %}active{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Очередь инцидентов</h1>
+    <p class="muted">
+      Replay исторических очередей. Слева — рекомендации ML, справа — проектные правила.
+      Окончательное решение остаётся за диспетчером.
+    </p>
+  </div>
+  <div class="head-actions">
+    <label class="field-inline">
+      <span>Очередь</span>
+      <select id="queue-select" aria-label="Выбор очереди"></select>
+    </label>
+    <button id="refresh-queue" class="btn btn-primary" type="button">Обновить</button>
+  </div>
+</section>
+
+<div id="queue-summary" class="summary-strip hidden"></div>
+
+<div id="latency-panel" class="panel latency hidden">
+  <div class="panel-title">
+    <h2>Скорость обработки батча</h2>
+    <span id="sla-badge" class="badge">SLA ≤ 5 c</span>
+  </div>
+  <div id="latency-grid" class="metric-grid"></div>
+</div>
+
+<div class="split">
+  <section class="panel main-panel">
+    <div class="panel-title">
+      <h2>Ранжированные инциденты</h2>
+      <div class="legend">
+        <span class="prio-dot p1"></span>P1
+        <span class="prio-dot p2"></span>P2
+        <span class="prio-dot p3"></span>P3
+        <span class="prio-dot p4"></span>P4
+      </div>
+    </div>
+    <div id="ranked-empty" class="empty">Загрузка очереди…</div>
+    <table class="queue-table" id="ranked-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Инцидент</th>
+          <th>Событие / зона</th>
+          <th>ML</th>
+          <th>Уверенность</th>
+          <th>Правила</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody id="ranked-body"></tbody>
+    </table>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Требует ручного разбора</h2>
+        <span id="manual-count" class="badge badge-warn">0</span>
+      </div>
+      <p class="muted small">События не теряются и не получают автоматически P4.</p>
+      <div id="manual-list" class="manual-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Последние решения</h2>
+        <a href="/results#decisions" class="link small">все →</a>
+      </div>
+      <div id="recent-decisions" class="decision-list"></div>
+    </section>
+  </aside>
+</div>
+
+<div id="decision-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modal-title">Решение диспетчера</h2>
+      <button class="icon-btn" id="modal-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="modal-context" class="modal-context"></div>
+    <form id="decision-form" class="form-grid">
+      <input type="hidden" name="action" />
+      <input type="hidden" name="incident_id" />
+      <input type="hidden" name="snapshot_id" />
+      <input type="hidden" name="queue_group_id" />
+      <input type="hidden" name="model_priority" />
+      <input type="hidden" name="model_confidence" />
+      <input type="hidden" name="model_p1_score" />
+      <input type="hidden" name="rules_priority" />
+      <input type="hidden" name="rules_score" />
+      <input type="hidden" name="latency_ms" />
+      <input type="hidden" name="request_id" />
+      <div class="form-row" id="priority-row">
+        <label>Итоговый приоритет
+          <select name="final_priority">
+            <option value="P1">P1 — критический</option>
+            <option value="P2">P2 — высокий</option>
+            <option value="P3">P3 — средний</option>
+            <option value="P4">P4 — низкий</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Причина
+          <select name="reason_code" id="reason-code">
+            <option value="Согласен с рекомендацией модели">Согласен с рекомендацией модели</option>
+            <option value="Неверная оценка срочности">Неверная оценка срочности</option>
+            <option value="Недостаточно данных">Недостаточно данных</option>
+            <option value="Контекст известен диспетчеру">Контекст известен диспетчеру</option>
+            <option value="Ложное срабатывание">Ложное срабатывание</option>
+            <option value="Критический инцидент пропущен">Критический инцидент пропущен</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Комментарий
+          <textarea name="comment" rows="3" placeholder="Свободный комментарий (обязателен для причины «Другое»)"></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modal-cancel">Отмена</button>
+        <button type="submit" class="btn btn-primary">Сохранить решение</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>window.DEMO_QUEUE = {{ demo_queue|tojson }};</script>
+<script src="/static/operator.js"></script>
+{% endblock %}
