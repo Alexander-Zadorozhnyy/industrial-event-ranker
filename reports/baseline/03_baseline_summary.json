@@ -1,0 +1,22 @@
+{
+  "rule_model": "WeightedRuleClassifier",
+  "rule_best_params": {
+    "p1_cut": 6.0,
+    "w_intrusion": 2.0,
+    "w_near_person": 2.5,
+    "w_pedestrian": 4.0,
+    "w_restricted": 2.5,
+    "w_speed": 1.0,
+    "w_trajectory": 1.0
+  },
+  "rule_group_cv_safety_score": 0.7101273245477474,
+  "logistic_regression_best_params": {
+    "model__C": 0.1,
+    "model__class_weight": "balanced"
+  },
+  "logistic_regression_group_cv_safety_score": 0.7329341187548076,
+  "logistic_regression_p1_threshold": 0.3077848456732126,
+  "validation_recall_target_p1": 0.9,
+  "evaluation": "snapshot metrics and incident-balanced metrics (sum of snapshot weights per incident = 1)",
+  "note": "The rule set is a project baseline, not a verified copy of the operational production rule table."
+}

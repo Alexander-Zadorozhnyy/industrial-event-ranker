@@ -1,0 +1,10 @@
+check,value
+raw_rows,14384
+exact_duplicate_excess_rows,279
+rows_after_exact_dedup,14105
+clock_skew_rows,69
+stale_after_incident_end_rows_excluding_clock_skew,69
+rows_after_time_filter,14036
+conflicting_incident_snapshot_key_groups,139
+rows_in_conflicting_groups,278
+rows_for_classification_before_label_filter,13758
