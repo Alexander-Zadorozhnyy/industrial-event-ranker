@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Service runtime artifacts
+service/artifacts/
+service/logs/
+service/static/charts/
+reports/load_test/
