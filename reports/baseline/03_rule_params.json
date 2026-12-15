@@ -1,0 +1,9 @@
+{
+  "p1_cut": 6.0,
+  "w_intrusion": 2.0,
+  "w_near_person": 2.5,
+  "w_pedestrian": 4.0,
+  "w_restricted": 2.5,
+  "w_speed": 1.0,
+  "w_trajectory": 1.0
+}

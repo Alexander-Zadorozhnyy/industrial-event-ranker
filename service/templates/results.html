@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Результаты · Industrial Event Ranker{% endblock %}
+{% block nav_results %}active{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Результаты и метрики</h1>
+    <p class="muted">
+      Офлайн-оценка на замороженном test split, сравнение с проектными правилами,
+      замеры задержки и результаты нагрузочного тестирования.
+    </p>
+  </div>
+  <div class="head-actions">
+    <button id="reload-results" class="btn btn-primary" type="button">Обновить данные</button>
+  </div>
+</section>
+
+<div id="results-loading" class="empty">Загрузка результатов…</div>
+
+<div id="results-content" class="hidden">
+  <section class="panel">
+    <div class="panel-title">
+      <h2>Ключевые показатели на test</h2>
+      <span id="eval-badge" class="badge"></span>
+    </div>
+    <div id="headline-metrics" class="metric-grid"></div>
+    <p id="eval-note" class="muted small"></p>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><h2>Сравнение моделей и правил</h2></div>
+      <p class="muted small">Snapshot-метрики на одних и тех же тестовых инцидентах и разметке.</p>
+      <div class="table-scroll">
+        <table class="data-table" id="comparison-table"></table>
+      </div>
+      <p id="comparison-note" class="muted small" style="margin-top:8px"></p>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><h2>Матрица ошибок</h2></div>
+      <div class="confusion-wrap" id="confusion-model"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><h2>Метрики по классам</h2></div>
+      <div class="table-scroll">
+        <table class="data-table" id="per-class-table"></table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><h2>Матрица ошибок правил</h2></div>
+      <div class="confusion-wrap" id="confusion-rules"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="latency-results">
+    <div class="panel-title">
+      <h2>Замеры задержки</h2>
+      <span class="badge">цель: ≤ 5 c</span>
+    </div>
+    <div id="latency-cards" class="metric-grid"></div>
+    <div class="table-scroll">
+      <table class="data-table" id="latency-table"></table>
+    </div>
+  </section>
+
+  <section class="panel" id="load-test">
+    <div class="panel-title">
+      <h2>Нагрузочное тестирование</h2>
+      <span id="load-test-badge" class="badge"></span>
+    </div>
+    <div id="load-test-body"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><h2>Важность признаков</h2></div>
+      <div class="table-scroll">
+        <table class="data-table" id="importance-table"></table>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><h2>Профиль данных и fallback</h2></div>
+      <div id="profile-list" class="kv-list"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="decisions">
+    <div class="panel-title">
+      <h2>Журнал решений диспетчера</h2>
+      <span id="decisions-badge" class="badge"></span>
+    </div>
+    <div class="table-scroll">
+      <table class="data-table" id="decisions-table"></table>
+    </div>
+  </section>
+</div>
+
+<div id="results-error" class="empty hidden"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/results.js"></script>
+{% endblock %}

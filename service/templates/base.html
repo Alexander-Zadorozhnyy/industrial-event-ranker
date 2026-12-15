@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Industrial Event Ranker{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22,9em%22 font-size=%2290%22>🏭</text></svg>" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">IER</span>
+    <div>
+      <div class="brand-title">Industrial Event Ranker</div>
+      <div class="brand-sub">Умный помощник диспетчера · MVP</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a href="/" class="tab {% block nav_operator %}{% endblock %}">Оператор</a>
+    <a href="/results" class="tab {% block nav_results %}{% endblock %}">Результаты и метрики</a>
+    <a href="/docs" class="tab" target="_blank">API</a>
+  </nav>
+  <div class="topbar-status">
+    <span class="dot"></span>
+    <span id="service-status">сервис</span>
+  </div>
+</header>
+<main class="page">
+{% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <span>Industrial Event Ranker · ML System Design · итерация 1</span>
+  <span id="footer-model">модель: {{ model_name|default('soft voting') }}</span>
+</footer>
+<script src="/static/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

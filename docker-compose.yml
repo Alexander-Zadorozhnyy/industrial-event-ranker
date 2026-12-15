@@ -1,0 +1,14 @@
+services:
+  ranker:
+    build: .
+    image: industrial-event-ranker:1.0.0
+    container_name: industrial-event-ranker
+    ports:
+      - "8000:8000"
+    environment:
+      IER_LOG_DIR: /app/service/logs
+      IER_MAX_BATCH_SIZE: "500"
+      WEB_CONCURRENCY: "4"
+    volumes:
+      - ./service/logs:/app/service/logs
+    restart: unless-stopped
